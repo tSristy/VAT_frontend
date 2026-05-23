@@ -20,5 +20,5 @@ export default async function EditCreditNoteRoute({ params }) {
     ]
   };
 
-  return <CreditNoteForm initialData={mockDbPayload} />;
+  return <CreditNoteForm initialData={mockDbPayload} isViewOnly/>;
 }

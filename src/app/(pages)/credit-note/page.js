@@ -81,7 +81,7 @@ export default function CreditNoteListPage() {
         </div>
         
         <Link 
-          href="/credit-note/create" 
+          href="/credit-note/new" 
           className="flex items-center gap-2 uppercase bg-accent-blue hover:bg-blue-700 text-white text-xs font-semibold py-2 px-4 rounded-lg shadow-sm transition-all cursor-pointer"
         >
           <Plus size={15} /> Issue Credit Note
