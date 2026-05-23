@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
+@theme {
+  /* Bind Roboto cleanly to the sans-serif font stack variable */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+  /* Surface colors: Pure White to Light Gray */
+  --color-bg-deep: #ffffff;      
+  --color-bg-surface: #f9fafb;   
+  --color-bg-card: #ffffff;      
+  --color-bg-hover: #f3f4f6;     
+  
+  /* Text colors: Deep Black to Gray */
+  --color-text-primary: #111827;   
+  --color-text-secondary: #4b5563; 
+  --color-text-muted: #9ca3af;     
+
+  /* Accents & Borders */
+  --color-accent-blue: #2563eb;    
+  --color-border-dim: #e5e7eb;     
+  --color-border-bright: #d1d5db;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
 }
