@@ -3,14 +3,19 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, ShieldCheck, LogOut, Layers, HelpCircle, ArrowLeft } from "lucide-react";
+import { LayoutGrid, ShieldCheck, LogOut, Layers, HelpCircle, ArrowLeft, Package, Factory, Truck, } from "lucide-react";
 
 export default function Sidebar() {
   const pathname = usePathname();
 
   const primaryNavigation = [
     { name: "Dashboard Hub", path: "/dashboard", icon: <LayoutGrid size={16} /> },
-    { name: "Credit Note", path: "/credit-note", icon: <LayoutGrid size={16} /> }, ];
+    { name: "Credit Note", path: "/credit-note", icon: <LayoutGrid size={16} /> },
+    { name: "Products", path: "/products", icon: <Package size={16} /> },
+    { name: "BOM", path: "/bom", icon: <Layers size={16} /> },
+    { name: "Production", path: "/production", icon: <Factory size={16} /> },
+    { name: "Transfer", path: "/transfer", icon: <Truck size={16} /> },
+   ];
 
   return (
     <aside className="w-64 border-r border-slate-200 bg-slate-50 flex flex-col shrink-0 z-20">
