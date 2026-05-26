@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import ProductForm from "../../../../components/forms/ProductForm";
-import { getSingleProduct } from "../../../../api/productApi";
+import { getSingleProduct } from "../../../../services/productApi";
 
 export default function ProductEditClient() {
   const params = useParams();

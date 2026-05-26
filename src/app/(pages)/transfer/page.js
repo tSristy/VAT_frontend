@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DataTable } from "../../../components/ui/DataTable";
-import { getTransfers, deleteTransfer } from "../../../api/transferApi";
+import { getTransfers, deleteTransfer } from "../../../services/transferApi";
 
 export default function TransferListPage() {
   const router = useRouter();

@@ -11,7 +11,7 @@ import {
   ArrowRightLeft,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { createTransfer, updateTransfer } from "../../api/transferApi";
+import { createTransfer, updateTransfer } from "../../services/transferApi";
 
 export default function TransferForm({
   initialData = null,

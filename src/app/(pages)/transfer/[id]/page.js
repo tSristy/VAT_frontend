@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import TransferForm from "../../../../components/forms/TransferForm";
-import { getSingleTransfer } from "../../../../api/transferApi";
+import { getSingleTransfer } from "../../../../services/transferApi";
 
 export default function TransferEditClient() {
   const params = useParams();

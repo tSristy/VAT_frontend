@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DataTable } from "../../../components/ui/DataTable";
-import { getProductions, deleteProduction } from "../../../api/productionApi";
+import { getProductions, deleteProduction } from "../../../services/productionApi";
 
 export default function ProductionListPage() {
   const router = useRouter();

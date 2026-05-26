@@ -10,7 +10,7 @@ import {
   Beaker,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { createBom, updateBom } from "../../api/bomApi";
+import { createBom, updateBom } from "../../services/bomApi";
 
 export default function BomForm({ initialData = null, isViewOnly = false }) {
   const router = useRouter();
