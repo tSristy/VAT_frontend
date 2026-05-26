@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DataTable } from "../../../components/ui/DataTable";
-import { getBoms, deleteBom } from "../../../api/bomApi";
+import { getBoms, deleteBom } from "../../../services/bomApi";
 
 export default function BomListPage() {
   const router = useRouter();

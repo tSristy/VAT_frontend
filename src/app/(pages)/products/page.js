@@ -10,7 +10,7 @@ import { DataTable } from "../../../components/ui/DataTable";
 import {
   getProducts,
   deleteProduct,
-} from "../../../api/productApi";
+} from "../../../services/productApi";
 
 export default function ProductListPage() {
   const router = useRouter();

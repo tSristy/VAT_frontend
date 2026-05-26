@@ -15,6 +15,13 @@ export default function Sidebar() {
     { name: "BOM", path: "/bom", icon: <Layers size={16} /> },
     { name: "Production", path: "/production", icon: <Factory size={16} /> },
     { name: "Transfer", path: "/transfer", icon: <Truck size={16} /> },
+
+    { name: "Company", path: "/company", icon: <LayoutGrid size={16} /> },
+    { name: "Branch", path: "/branch", icon: <LayoutGrid size={16} /> },
+    { name: "Customer", path: "/customer", icon: <LayoutGrid size={16} /> },
+    { name: "Supplier", path: "/supplier", icon: <LayoutGrid size={16} /> },
+    { name: "Role", path: "/role", icon: <LayoutGrid size={16} /> },
+    { name: "User", path: "/user", icon: <LayoutGrid size={16} /> },
    ];
 
   return (

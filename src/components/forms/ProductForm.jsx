@@ -11,7 +11,7 @@ import {
   Settings2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { createProduct, updateProduct } from "../../api/productApi";
+import { createProduct, updateProduct } from "../../services/productApi";
 
 export default function ProductForm({ initialData = null, isViewOnly = false }) {
   const router = useRouter();

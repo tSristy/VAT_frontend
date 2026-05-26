@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation"; 
 import ProductionForm from "../../../../components/forms/ProductionForm";
-import { getSingleProduction } from "../../../../api/productionApi";
+import { getSingleProduction } from "../../../../services/productionApi";
 
 export default function ProductionEditClient() {
   const params = useParams(); 

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import BomForm from "../../../../components/forms/BomForm";
-import { getSingleBom } from "../../../../api/bomApi";
+import { getSingleBom } from "../../../../services/bomApi";
 
 export default function BomEditClient() {
   const params = useParams();
