@@ -22,5 +22,5 @@ export async function loginAction(prevState, formData) {
 
 export async function logoutAction() {
   const cookieStore = await cookies();
-  cookieStore.delete('session_token');
+  cookieStore.set('session_token', '', { maxAge: 0, path: '/' });
 }

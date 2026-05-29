@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutGrid, ShieldCheck, LogOut, Layers, HelpCircle, ArrowLeft, Package, Factory, Truck, } from "lucide-react";
+import { logoutAction } from "../../app/actions";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -58,7 +59,16 @@ export default function Sidebar() {
 
       {/* System Operational Outlets */}
       <div className="p-4 border-t border-slate-200 bg-white space-y-1">
-        <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-bold text-red-500 hover:bg-red-50 transition-all uppercase tracking-wide">
+        <button 
+          onClick={async () => {
+            await logoutAction();
+            document.cookie = "session_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = '/';
+          }}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-bold text-red-500 hover:bg-red-50 transition-all uppercase tracking-wide"
+        >
           <LogOut size={15} /> Exit System
         </button>
       </div>

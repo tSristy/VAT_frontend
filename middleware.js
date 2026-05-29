@@ -5,9 +5,8 @@ export function middleware(request) {
   const { pathname } = request.nextUrl;
 
   const isAuthRoute = pathname === '/';
-  const isProtectedRoute = pathname.startsWith('/dashboard');
 
-  if (isProtectedRoute && !token) {
+  if (!isAuthRoute && !token) {
     return NextResponse.redirect(new URL('/', request.url));
   }
 

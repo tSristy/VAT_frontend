@@ -1,6 +1,6 @@
 import { api } from "../utils/api.service";
 
-export async function getProduct(){
+export async function getProducts(){
     const res = await api.get('/products')
 
     if (!res.success) {

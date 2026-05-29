@@ -7,7 +7,7 @@ import "./globals.css";
 
 export default function RootLayout({ children }) {
   const pathname = usePathname();
-  const isLoggedIn = true;
+  const isLoggedIn = pathname !== "/";
 
   return (
     <html lang="en" className="h-full antialiased">
