@@ -1,62 +1,81 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
-
-async function parseResponse(response) {
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const message = data?.message || "Request failed";
-    throw new Error(message);
-  }
-
-  return data;
-}
+import { api } from '../utils/api.service'
 
 export async function fetchBranches() {
-  const response = await fetch(`${API_BASE_URL}/branches`, {
-    cache: "no-store",
-  });
 
-  return parseResponse(response);
+  const response = await api.get(
+    '/branches',
+    {
+      headers: {
+        'Cache-Control': 'no-store'
+      }
+    }
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function fetchBranchById(id) {
-  const response = await fetch(`${API_BASE_URL}/branches/${id}`, {
-    cache: "no-store",
-  });
 
-  return parseResponse(response);
+  const response = await api.get(
+    `/branches/${id}`,
+    {
+      headers: {
+        'Cache-Control': 'no-store'
+      }
+    }
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function createBranch(payload) {
-  const response = await fetch(`${API_BASE_URL}/branches`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
 
-  return parseResponse(response);
+  const response = await api.post(
+    '/branches',
+    payload
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
-export async function updateBranch(id, payload) {
-  const response = await fetch(`${API_BASE_URL}/branches/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+export async function updateBranch(
+  id,
+  payload
+) {
 
-  return parseResponse(response);
+  const response = await api.put(
+    `/branches/${id}`,
+    payload
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function deleteBranch(id) {
-  const response = await fetch(`${API_BASE_URL}/branches/${id}`, {
-    method: "DELETE",
-  });
 
-  return parseResponse(response);
+  const response = await api.delete(
+    `/branches/${id}`
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
-

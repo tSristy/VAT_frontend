@@ -1,62 +1,59 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
-
-async function parseResponse(response) {
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const message = data?.message || "Request failed";
-    throw new Error(message);
-  }
-
-  return data;
-}
+import { api } from "../utils/api.service";
 
 export async function fetchSuppliers() {
-  const response = await fetch(`${API_BASE_URL}/suppliers`, {
-    cache: "no-store",
+  const res = await api.get("/suppliers", {
+    headers: {
+      "Cache-Control": "no-store",
+    },
   });
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function fetchSupplierById(id) {
-  const response = await fetch(`${API_BASE_URL}/suppliers/${id}`, {
-    cache: "no-store",
+  const res = await api.get(`/suppliers/${id}`, {
+    headers: {
+      "Cache-Control": "no-store",
+    },
   });
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function createSupplier(payload) {
-  const response = await fetch(`${API_BASE_URL}/suppliers`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const res = await api.post("/suppliers", payload);
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function updateSupplier(id, payload) {
-  const response = await fetch(`${API_BASE_URL}/suppliers/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const res = await api.put(`/suppliers/${id}`, payload);
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function deleteSupplier(id) {
-  const response = await fetch(`${API_BASE_URL}/suppliers/${id}`, {
-    method: "DELETE",
-  });
+  const res = await api.delete(`/suppliers/${id}`);
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
-

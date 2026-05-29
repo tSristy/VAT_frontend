@@ -1,62 +1,81 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
-
-async function parseResponse(response) {
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const message = data?.message || "Request failed";
-    throw new Error(message);
-  }
-
-  return data;
-}
+import { api } from '../utils/api.service'
 
 export async function fetchCustomers() {
-  const response = await fetch(`${API_BASE_URL}/customers`, {
-    cache: "no-store",
-  });
 
-  return parseResponse(response);
+  const response = await api.get(
+    '/customers',
+    {
+      headers: {
+        'Cache-Control': 'no-store'
+      }
+    }
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function fetchCustomerById(id) {
-  const response = await fetch(`${API_BASE_URL}/customers/${id}`, {
-    cache: "no-store",
-  });
 
-  return parseResponse(response);
+  const response = await api.get(
+    `/customers/${id}`,
+    {
+      headers: {
+        'Cache-Control': 'no-store'
+      }
+    }
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function createCustomer(payload) {
-  const response = await fetch(`${API_BASE_URL}/customers`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
 
-  return parseResponse(response);
+  const response = await api.post(
+    '/customers',
+    payload
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
-export async function updateCustomer(id, payload) {
-  const response = await fetch(`${API_BASE_URL}/customers/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+export async function updateCustomer(
+  id,
+  payload
+) {
 
-  return parseResponse(response);
+  const response = await api.put(
+    `/customers/${id}`,
+    payload
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function deleteCustomer(id) {
-  const response = await fetch(`${API_BASE_URL}/customers/${id}`, {
-    method: "DELETE",
-  });
 
-  return parseResponse(response);
+  const response = await api.delete(
+    `/customers/${id}`
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
-

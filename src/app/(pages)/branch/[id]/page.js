@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import BranchForm from "../../../../components/forms/BranchForm.jsx.js";
+import BranchForm from "../../../../components/forms/BranchForm.jsx";
 import { fetchBranchById } from "../../../../services/branchApi.js";
 
 export default function EditBranchPage() {

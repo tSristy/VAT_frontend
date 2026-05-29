@@ -50,7 +50,7 @@ export default function CreditNoteListPage() {
       key: "salesId"
     },
     { header: "Branch Node", key: "branchName" },
-    { header: "Customer Ledger", key: "customerName" },
+    { header: "Customer", key: "customerName" },
     { header: "Posting Date", key: "date" },
     
   ];

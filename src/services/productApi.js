@@ -1,30 +1,51 @@
-import axios from "axios";
+import { api } from "../utils/api.service";
 
-const API = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api",
-});
+export async function getProduct(){
+    const res = await api.get('/products')
 
-export const getProducts = async () => {
-  const response = await API.get("/products");
-  return response.data;
-};
+    if (!res.success) {
+      throw new Error(res.message)
+    }
 
-export const getSingleProduct = async (id) => {
-  const response = await API.get(`/products/${id}`);
-  return response.data;
-};
+    return res.data
+  }
 
-export const createProduct = async (payload) => {
-  const response = await API.post("/products", payload);
-  return response.data;
-};
+  export async function getSingleProduct(id){
+    const res = await api.get(`/products/${id}`)
 
-export const updateProduct = async (id, payload) => {
-  const response = await API.put(`/products/${id}`, payload);
-  return response.data;
-};
+    if (!res.success) {
+      throw new Error(res.message)
+    }
 
-export const deleteProduct = async (id) => {
-  const response = await API.delete(`/products/${id}`);
-  return response.data;
-};
+    return res.data
+  }
+
+  export async function createProduct(payload){
+    const res = await api.post('/products', payload)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+
+    return res.data
+  }
+
+  export async function updateProduct(id, payload){
+    const res = await api.put(`/products/${id}`, payload)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+
+    return res.data
+  }
+
+  export async function deleteProduct(id){
+    const res = await api.delete(`/products/${id}`)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+
+    return res.data
+  }

@@ -1,62 +1,59 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
-
-async function parseResponse(response) {
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const message = data?.message || "Request failed";
-    throw new Error(message);
-  }
-
-  return data;
-}
+import { api } from "../utils/api.service";
 
 export async function fetchRoles() {
-  const response = await fetch(`${API_BASE_URL}/roles`, {
-    cache: "no-store",
+  const res = await api.get("/roles", {
+    headers: {
+      "Cache-Control": "no-store",
+    },
   });
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function fetchRoleById(id) {
-  const response = await fetch(`${API_BASE_URL}/roles/${id}`, {
-    cache: "no-store",
+  const res = await api.get(`/roles/${id}`, {
+    headers: {
+      "Cache-Control": "no-store",
+    },
   });
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function createRole(payload) {
-  const response = await fetch(`${API_BASE_URL}/roles`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const res = await api.post("/roles", payload);
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function updateRole(id, payload) {
-  const response = await fetch(`${API_BASE_URL}/roles/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const res = await api.put(`/roles/${id}`, payload);
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
 
 export async function deleteRole(id) {
-  const response = await fetch(`${API_BASE_URL}/roles/${id}`, {
-    method: "DELETE",
-  });
+  const res = await api.delete(`/roles/${id}`);
 
-  return parseResponse(response);
+  if (!res.success) {
+    throw new Error(res.message);
+  }
+
+  return res.data;
 }
-

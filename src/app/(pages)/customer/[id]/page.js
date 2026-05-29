@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import CustomerForm from "../../../../components/forms/CustomerForm.jsx.js";
+import CustomerForm from "../../../../components/forms/CustomerForm.jsx";
 import { fetchCustomerById } from "../../../../services/customerApi.js";
 
 export default function EditCustomerPage() {

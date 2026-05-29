@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import RoleForm from "../../../../components/forms/RoleForm.jsx.js";
+import RoleForm from "../../../../components/forms/RoleForm.jsx";
 import { fetchRoleById } from "../../../../services/roleApi.js";
 
 export default function EditRolePage() {

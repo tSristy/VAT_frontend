@@ -1,4 +1,4 @@
-import RoleForm from "../../../../components/forms/RoleForm.jsx.js";
+import RoleForm from "../../../../components/forms/RoleForm.jsx";
 
 export default function CreateRolePage() {
   return <RoleForm />;

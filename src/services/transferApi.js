@@ -1,30 +1,51 @@
-import axios from 'axios';
+import { api } from "../utils/api.service";
 
-const API = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api",
-});
+  export async function getTransfers() {
+    const res = await api.get('/transfers')
 
-export const getTransfers = async () => {
-  const res = await API.get('/transfers');
-  return res.data;
-};
+    if (!res.success) {
+      throw new Error(res.message)
+    }
 
-export const getSingleTransfer = async (id) => {
-  const res = await API.get(`/transfers/${id}`);
-  return res.data;
-};
+    return res.data
+  }
 
-export const createTransfer = async (data) => {
-  const res = await API.post('/transfers', data);
-  return res.data;
-};
+  export async function getSingleTransfer(id) {
+    const res = await api.get(`/transfers/${id}`)
 
-export const updateTransfer = async (id, data) => {
-  const res = await API.put(`/transfers/${id}`, data);
-  return res.data;
-};
+    if (!res.success) {
+      throw new Error(res.message)
+    }
 
-export const deleteTransfer = async (id) => {
-  const res = await API.delete(`/transfers/${id}`);
-  return res.data;
-};
+    return res.data
+  }
+
+  export async function createTransfer(data){
+    const res = await api.post('/transfers', data)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+
+    return res.data
+  }
+
+  updateTransfer: async (id, data) => {
+    const res = await api.put(`/transfers/${id}`, data)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+
+    return res.data
+  }
+
+  export async function deleteTransfer(id){
+    const res = await api.delete(`/transfers/${id}`)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+
+    return res.data
+  }

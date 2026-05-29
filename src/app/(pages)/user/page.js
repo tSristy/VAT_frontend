@@ -79,7 +79,7 @@ export default function UserListPage() {
       {/* TOP HEADER CONTROL SUB-BAR */}
       <div className="flex items-center justify-between border-b border-slate-100 pt-8 pb-5">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">User Ledger</h1>
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">User List</h1>
           <p className="text-xs text-slate-400 mt-0.5">Track and manage system user master records.</p>
         </div>
 

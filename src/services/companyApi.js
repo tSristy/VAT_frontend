@@ -1,60 +1,94 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
+import { api } from '../utils/api.service'
 
-async function parseResponse(response) {
-  const data = await response.json().catch(() => null);
+// GET
+export async function fetchCompanies({
+  page = 1,
+  limit = 10,
+  search = ''
+} = {}) {
 
-  if (!response.ok) {
-    const message = data?.message || "Request failed";
-    throw new Error(message);
+  const response = await api.get('/companies', {
+
+    pagination: {
+      page,
+      limit
+    },
+
+    sorting: {
+      sortBy: 'createdAt',
+      sortOrder: 'desc'
+    },
+
+    params: {
+      search
+    }
+  })
+
+  if (!response.success) {
+    throw new Error(response.message)
   }
 
-  return data;
-}
-
-export async function fetchCompanies() {
-  const response = await fetch(`${API_BASE_URL}/companies`, {
-    cache: "no-store",
-  });
-  return parseResponse(response);
+  return response.data
 }
 
 export async function fetchCompanyById(id) {
-  const response = await fetch(`${API_BASE_URL}/companies/${id}`, {
-    cache: "no-store",
-  });
-  return parseResponse(response);
+
+  const response = await api.get(
+    `/companies/${id}`,
+    {
+      headers: {
+        'Cache-Control': 'no-store'
+      }
+    }
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function createCompany(payload) {
-  const response = await fetch(`${API_BASE_URL}/companies`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
 
-  return parseResponse(response);
+  const response = await api.post(
+    '/companies',
+    payload
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
-export async function updateCompany(id, payload) {
-  const response = await fetch(`${API_BASE_URL}/companies/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+export async function updateCompany(
+  id,
+  payload
+) {
 
-  return parseResponse(response);
+  const response = await api.put(
+    `/companies/${id}`,
+    payload
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
 
 export async function deleteCompany(id) {
-  const response = await fetch(`${API_BASE_URL}/companies/${id}`, {
-    method: "DELETE",
-  });
 
-  return parseResponse(response);
+  const response = await api.delete(
+    `/companies/${id}`
+  )
+
+  if (!response.success) {
+    throw new Error(response.message)
+  }
+
+  return response.data
 }
-

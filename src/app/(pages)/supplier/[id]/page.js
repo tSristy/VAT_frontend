@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import SupplierForm from "../../../../components/forms/SupplierForm.jsx.js";
+import SupplierForm from "../../../../components/forms/SupplierForm.jsx";
 import { fetchSupplierById } from "../../../../services/supplierApi.js";
 
 export default function EditSupplierPage() {

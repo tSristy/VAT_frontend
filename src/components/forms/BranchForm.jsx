@@ -1,30 +1,26 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, FileText, Save, User } from "lucide-react";
+import { ArrowLeft, Building2, FileText, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { fetchBranches } from "../../services/branchApi";
-import { fetchRoles } from "../../services/roleApi";
-import { createUser, updateUser } from "../../services/userApi";
+import { createBranch, updateBranch } from "../../services/branchApi";
+import { fetchCompanies } from "../../services/companyApi";
 
-export default function UserForm({ initialData = null, isViewOnly = false }) {
+export default function BranchForm({ initialData = null, isViewOnly = false }) {
   const router = useRouter();
   const isEditMode = !!initialData?.id;
 
   // 1. Initialize master state from initialData or defaults
   const [formData, setFormData] = useState({
+    companyId: initialData?.companyId || "",
     name: initialData?.name || "",
-    email: initialData?.email || "",
-    password: "",
-    roleId: initialData?.roleId || "",
-    branchId: initialData?.branchId || "",
+    address: initialData?.address || "",
   });
 
   // 2. Submission state controls
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [branches, setBranches] = useState([]);
-  const [roles, setRoles] = useState([]);
+  const [companies, setCompanies] = useState([]);
 
   // 3. Master field change handler
   const handleMasterChange = (e) => {
@@ -33,20 +29,16 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
   };
 
   useEffect(() => {
-    const loadReferences = async () => {
+    const loadCompanies = async () => {
       try {
-        const [branchRows, roleRows] = await Promise.all([
-          fetchBranches(),
-          fetchRoles(),
-        ]);
-        setBranches(branchRows);
-        setRoles(roleRows);
+        const data = await fetchCompanies();
+        setCompanies(data);
       } catch (loadError) {
-        setError(loadError.message || "Failed to load references");
+        setError(loadError.message || "Failed to load companies");
       }
     };
 
-    loadReferences();
+    loadCompanies();
   }, []);
 
   const completedFieldCount = Object.values(formData).filter(
@@ -60,21 +52,16 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
     setIsSubmitting(true);
 
     try {
-      const payload = { ...formData };
-      if (isEditMode && !payload.password) {
-        delete payload.password;
-      }
-
       if (isEditMode) {
-        await updateUser(initialData.id, payload);
+        await updateBranch(initialData.id, formData);
       } else {
-        await createUser(payload);
+        await createBranch(formData);
       }
 
-      router.push("/user");
+      router.push("/branch");
       router.refresh();
     } catch (submitError) {
-      setError(submitError.message || "Failed to save user");
+      setError(submitError.message || "Failed to save branch");
     } finally {
       setIsSubmitting(false);
     }
@@ -88,9 +75,9 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
           <div className="flex items-center gap-4">
             <div>
               <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-                {isViewOnly ? "View User" : isEditMode ? "Edit User" : "New User"}
+                {isViewOnly ? "View Branch" : isEditMode ? "Edit Branch" : "New Branch"}
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">User master setup and update.</p>
+              <p className="text-xs text-slate-400 mt-0.5">Branch master setup and update.</p>
             </div>
           </div>
 
@@ -109,7 +96,7 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
                 disabled={isSubmitting}
                 className="flex items-center gap-2 bg-accent-blue hover:bg-blue-700 text-white uppercase text-xs font-semibold py-2 px-4 rounded-lg shadow-sm transition-all cursor-pointer disabled:opacity-70"
               >
-                <Save size={16} /> {isSubmitting ? "Saving..." : isEditMode ? "Update Entry" : "Save Ledger Entry"}
+                <Save size={16} /> {isSubmitting ? "Saving..." : isEditMode ? "Update Branch Entry" : "Save Branch Entry"}
               </button>
             </div>
           )}
@@ -129,60 +116,28 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <PlainSelect
+                name="companyId"
+                label="Company Ledger"
+                value={formData.companyId}
+                onChange={handleMasterChange}
+                disabled={isViewOnly}
+                required
+                options={companies.map((company) => ({
+                  value: company.id,
+                  label: company.name,
+                }))}
+                placeholder="Select Company"
+              />
+
               <PlainInput
                 name="name"
-                label="User Name"
+                label="Branch Name"
                 value={formData.name}
                 onChange={handleMasterChange}
-                placeholder="Enter user name"
+                placeholder="Enter branch name"
                 readOnly={isViewOnly}
                 required
-              />
-              <PlainInput
-                type="email"
-                name="email"
-                label="Email Address"
-                value={formData.email}
-                onChange={handleMasterChange}
-                placeholder="Enter user email"
-                readOnly={isViewOnly}
-                required
-              />
-              <PlainInput
-                type="password"
-                name="password"
-                label={isEditMode ? "Password (Optional)" : "Password"}
-                value={formData.password}
-                onChange={handleMasterChange}
-                placeholder={isEditMode ? "Leave blank to keep unchanged" : "Enter password"}
-                readOnly={isViewOnly}
-                required={!isEditMode}
-              />
-              <PlainSelect
-                name="roleId"
-                label="Role Ledger"
-                value={formData.roleId}
-                onChange={handleMasterChange}
-                disabled={isViewOnly}
-                required
-                options={roles.map((role) => ({
-                  value: role.id,
-                  label: role.name,
-                }))}
-                placeholder="Select Role"
-              />
-              <PlainSelect
-                name="branchId"
-                label="Branch Node"
-                value={formData.branchId}
-                onChange={handleMasterChange}
-                disabled={isViewOnly}
-                required
-                options={branches.map((branch) => ({
-                  value: branch.id,
-                  label: branch.name,
-                }))}
-                placeholder="Select Branch"
               />
             </div>
           </div>
@@ -190,7 +145,7 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
           {/* COLUMN 2: RIGHT SUMMARY PANEL (4/12 grid span) */}
           <div className="lg:col-span-4 p-5 bg-slate-900 border border-slate-950 text-white rounded-xl flex flex-col justify-between space-y-4">
             <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-slate-800 pb-2">
-              User Summary Stream
+              Branch Summary Stream
             </div>
 
             <div className="space-y-3 flex-1 flex flex-col justify-center">
@@ -213,17 +168,26 @@ export default function UserForm({ initialData = null, isViewOnly = false }) {
           </div>
         </div>
 
-        {/* SECTION 3: CONTEXT INFO */}
+        {/* SECTION 3: CONTACT & ADDRESS */}
         <div className="space-y-4 pt-2">
           <div className="flex items-center gap-2 text-slate-900 font-semibold text-xs tracking-wide uppercase">
-            <User size={14} className="text-slate-400" />
-            <span>Identity Context</span>
+            <Building2 size={14} className="text-slate-400" />
+            <span>Branch Address Details</span>
           </div>
 
-          <div className="p-5 bg-slate-50/50 rounded-xl border border-slate-100 space-y-3">
-            <p className="text-xs text-slate-500">
-              Keep <span className="font-semibold">Role ID</span> and <span className="font-semibold">Branch</span> mapped correctly for access control and reporting.
-            </p>
+          <div className="p-5 bg-slate-50/50 rounded-xl border border-slate-100 space-y-4">
+            <div className="space-y-1">
+              <label className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Address</label>
+              <textarea
+                name="address"
+                value={formData.address}
+                onChange={handleMasterChange}
+                readOnly={isViewOnly}
+                placeholder="Provide branch full address..."
+                className="w-full bg-transparent text-slate-800 text-xs placeholder:text-slate-300 focus:outline-none"
+                rows={4}
+              />
+            </div>
           </div>
         </div>
       </form>

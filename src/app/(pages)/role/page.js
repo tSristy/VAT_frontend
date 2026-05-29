@@ -52,7 +52,7 @@ export default function RoleListPage() {
     <div className="px-8 max-w-7xl mx-auto space-y-6 bg-white">
       <div className="flex items-center justify-between border-b border-slate-100 pt-8 pb-5">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Role Ledger</h1>
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Role List</h1>
           <p className="text-xs text-slate-400 mt-0.5">Track and manage role master records.</p>
         </div>
 

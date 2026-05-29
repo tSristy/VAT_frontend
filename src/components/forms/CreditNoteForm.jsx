@@ -168,7 +168,7 @@ export default function CreditNoteForm({ initialData = null, isViewOnly = false 
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Customer Ledger</label>
+                <label className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Customer</label>
                 <select name="customerId" value={formData.customerId} onChange={handleMasterChange} disabled={isViewOnly} className="w-full bg-transparent text-slate-800 text-xs font-medium focus:outline-none cursor-pointer disabled:opacity-60" required>
                   <option value="">Select Customer</option>
                   {dropdownMocks.customers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}

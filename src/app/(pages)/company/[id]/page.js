@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import CompanyForm from "../../../../components/forms/CompanyForm.jsx.js";
+import CompanyForm from "../../../../components/forms/CompanyForm.jsx";
 import { fetchCompanyById } from "../../../../services/companyApi.js";
 
 export default function EditCompanyPage() {

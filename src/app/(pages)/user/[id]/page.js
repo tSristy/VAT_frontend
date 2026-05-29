@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import UserForm from "../../../../components/forms/UserForm.jsx.js";
+import UserForm from "../../../../components/forms/UserForm.jsx";
 import { fetchUserById } from "../../../../services/userApi.js";
 
 export default function EditUserPage() {

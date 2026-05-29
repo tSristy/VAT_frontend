@@ -1,4 +1,4 @@
-import CreditNoteForm from "../../../../components/forms/CreditNoteForm.jsx.js";
+import CreditNoteForm from "../../../../components/forms/CreditNoteForm.jsx";
 
 export default function CreateCreditNoteRoute() {
   return <CreditNoteForm />;

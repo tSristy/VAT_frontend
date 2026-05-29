@@ -30,7 +30,7 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx"
-  ],
+, "src/utils/api.service.js"  ],
   "exclude": [
     "node_modules"
   ]

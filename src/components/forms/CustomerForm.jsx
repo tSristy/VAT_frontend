@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, FileText, Save, Truck } from "lucide-react";
+import { ArrowLeft, FileText, Save, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { createSupplier, updateSupplier } from "../../services/supplierApi";
+import { createCustomer, updateCustomer } from "../../services/customerApi";
 
-export default function SupplierForm({ initialData = null, isViewOnly = false }) {
+export default function CustomerForm({ initialData = null, isViewOnly = false }) {
   const router = useRouter();
   const isEditMode = !!initialData?.id;
 
@@ -39,15 +39,15 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
 
     try {
       if (isEditMode) {
-        await updateSupplier(initialData.id, formData);
+        await updateCustomer(initialData.id, formData);
       } else {
-        await createSupplier(formData);
+        await createCustomer(formData);
       }
 
-      router.push("/supplier");
+      router.push("/customer");
       router.refresh();
     } catch (submitError) {
-      setError(submitError.message || "Failed to save supplier");
+      setError(submitError.message || "Failed to save customer");
     } finally {
       setIsSubmitting(false);
     }
@@ -61,9 +61,9 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
           <div className="flex items-center gap-4">
             <div>
               <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-                {isViewOnly ? "View Supplier" : isEditMode ? "Edit Supplier" : "New Supplier"}
+                {isViewOnly ? "View Customer" : isEditMode ? "Edit Customer" : "New Customer"}
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">Supplier master setup and update.</p>
+              <p className="text-xs text-slate-400 mt-0.5">Customer master setup and update.</p>
             </div>
           </div>
 
@@ -82,7 +82,7 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
                 disabled={isSubmitting}
                 className="flex items-center gap-2 bg-accent-blue hover:bg-blue-700 text-white uppercase text-xs font-semibold py-2 px-4 rounded-lg shadow-sm transition-all cursor-pointer disabled:opacity-70"
               >
-                <Save size={16} /> {isSubmitting ? "Saving..." : isEditMode ? "Update Entry" : "Save Ledger Entry"}
+                <Save size={16} /> {isSubmitting ? "Saving..." : isEditMode ? "Update Customer Entry" : "Save Customer Entry"}
               </button>
             </div>
           )}
@@ -104,10 +104,10 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <PlainInput
                 name="name"
-                label="Supplier Name"
+                label="Customer Name"
                 value={formData.name}
                 onChange={handleMasterChange}
-                placeholder="Enter supplier name"
+                placeholder="Enter customer name"
                 readOnly={isViewOnly}
                 required
               />
@@ -133,7 +133,7 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
           {/* COLUMN 2: RIGHT SUMMARY PANEL (4/12 grid span) */}
           <div className="lg:col-span-4 p-5 bg-slate-900 border border-slate-950 text-white rounded-xl flex flex-col justify-between space-y-4">
             <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-slate-800 pb-2">
-              Supplier Summary Stream
+              Customer Summary Stream
             </div>
 
             <div className="space-y-3 flex-1 flex flex-col justify-center">
@@ -159,8 +159,8 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
         {/* SECTION 3: ADDRESS DETAILS */}
         <div className="space-y-4 pt-2">
           <div className="flex items-center gap-2 text-slate-900 font-semibold text-xs tracking-wide uppercase">
-            <Truck size={14} className="text-slate-400" />
-            <span>Supplier Address Details</span>
+            <Users size={14} className="text-slate-400" />
+            <span>Customer Address Details</span>
           </div>
 
           <div className="p-5 bg-slate-50/50 rounded-xl border border-slate-100 space-y-4">
@@ -171,7 +171,7 @@ export default function SupplierForm({ initialData = null, isViewOnly = false })
                 value={formData.address}
                 onChange={handleMasterChange}
                 readOnly={isViewOnly}
-                placeholder="Provide supplier full address..."
+                placeholder="Provide customer full address..."
                 className="w-full bg-transparent text-slate-800 text-xs placeholder:text-slate-300 focus:outline-none"
                 rows={4}
               />

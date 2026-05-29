@@ -69,7 +69,7 @@ export default function RoleForm({ initialData = null, isViewOnly = false }) {
                 disabled={isSubmitting}
                 className="flex items-center gap-2 bg-accent-blue hover:bg-blue-700 text-white uppercase text-xs font-semibold py-2 px-4 rounded-lg shadow-sm transition-all cursor-pointer disabled:opacity-70"
               >
-                <Save size={16} /> {isSubmitting ? "Saving..." : isEditMode ? "Update Entry" : "Save Ledger Entry"}
+                <Save size={16} /> {isSubmitting ? "Saving..." : isEditMode ? "Update Entry" : "Save Role Entry"}
               </button>
             </div>
           )}
