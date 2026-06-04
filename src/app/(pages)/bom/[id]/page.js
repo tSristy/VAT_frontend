@@ -16,8 +16,8 @@ export default function BomEditClient() {
 
   const loadBom = async () => {
     try {
-      const response = await getSingleBom(id);
-      setBom(response.data);
+      const data = await getSingleBom(id);
+      setBom(data);
     } catch (error) {
       console.log(error);
       alert("Failed to load BOM");

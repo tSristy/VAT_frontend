@@ -18,8 +18,8 @@ export default function ProductionListPage() {
   const loadProductions = async () => {
     try {
       setLoading(true);
-      const response = await getProductions();
-      setProductions(response.data || []);
+      const data = await getProductions();
+      setProductions(data || []);
     } catch (error) {
       console.log(error);
       alert("Failed to load production runs");

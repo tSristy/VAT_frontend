@@ -16,7 +16,6 @@ export default function CompanyForm({ initialData = null, isViewOnly = false }) 
     businessType: initialData?.businessType || "",
     tinNo: initialData?.tinNo || "",
     binNo: initialData?.binNo || "",
-    binNumber: initialData?.binNumber || "",
     economicCode: initialData?.economicCode || "",
     vatCircle: initialData?.vatCircle || "",
     registrationDate: initialData?.registrationDate || "",
@@ -154,14 +153,7 @@ export default function CompanyForm({ initialData = null, isViewOnly = false }) 
                 placeholder="Enter BIN number"
                 readOnly={isViewOnly}
               />
-              <PlainInput
-                name="binNumber"
-                label="BIN Number"
-                value={formData.binNumber}
-                onChange={handleMasterChange}
-                placeholder="Enter alternate BIN"
-                readOnly={isViewOnly}
-              />
+              
               <PlainInput
                 name="economicCode"
                 label="Economic Code"

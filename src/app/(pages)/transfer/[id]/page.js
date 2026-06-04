@@ -16,8 +16,8 @@ export default function TransferEditClient() {
 
   const loadTransfer = async () => {
     try {
-      const response = await getSingleTransfer(id);
-      setTransfer(response.data);
+      const data = await getSingleTransfer(id);
+      setTransfer(data);
     } catch (error) {
       console.log(error);
       alert("Failed to load transfer");
