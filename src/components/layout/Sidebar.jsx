@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, ShieldCheck, LogOut, Layers, HelpCircle, ArrowLeft, Package, Factory, Truck, } from "lucide-react";
+import { LayoutGrid, ShieldCheck, LogOut, Layers, HelpCircle, ArrowLeft, Package, Factory, Truck, Warehouse, } from "lucide-react";
 import { logoutAction } from "../../app/actions";
 
 export default function Sidebar() {
@@ -12,13 +12,16 @@ export default function Sidebar() {
   const primaryNavigation = [
     { name: "Dashboard Hub", path: "/dashboard", icon: <LayoutGrid size={16} /> },
     { name: "Credit Note", path: "/credit-note", icon: <LayoutGrid size={16} /> },
+    { name: "Purchase", path: "/purchase", icon: <LayoutGrid size={16} /> },
+    { name: "Sales", path: "/sales", icon: <LayoutGrid size={16} /> },
+
     { name: "Products", path: "/products", icon: <Package size={16} /> },
     { name: "BOM", path: "/bom", icon: <Layers size={16} /> },
     { name: "Production", path: "/production", icon: <Factory size={16} /> },
     { name: "Transfer", path: "/transfer", icon: <Truck size={16} /> },
-
     { name: "Company", path: "/company", icon: <LayoutGrid size={16} /> },
     { name: "Branch", path: "/branch", icon: <LayoutGrid size={16} /> },
+    { name: "Warehouse", path: "/warehouse", icon: <Warehouse size={16} /> },
     { name: "Customer", path: "/customer", icon: <LayoutGrid size={16} /> },
     { name: "Supplier", path: "/supplier", icon: <LayoutGrid size={16} /> },
     { name: "Role", path: "/role", icon: <LayoutGrid size={16} /> },

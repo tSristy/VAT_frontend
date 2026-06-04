@@ -16,8 +16,8 @@ export default function ProductEditClient() {
 
   const loadProduct = async () => {
     try {
-      const response = await getSingleProduct(id);
-      setProduct(response.data);
+      const data = await getSingleProduct(id);
+      setProduct(data);
     } catch (error) {
       console.log(error);
       alert("Failed to load product");

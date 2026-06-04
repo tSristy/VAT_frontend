@@ -18,8 +18,8 @@ export default function TransferListPage() {
   const loadTransfers = async () => {
     try {
       setLoading(true);
-      const response = await getTransfers();
-      setTransfers(response.data || []);
+      const data = await getTransfers();
+      setTransfers(data || []);
     } catch (error) {
       console.log(error);
       alert("Failed to load transfers");

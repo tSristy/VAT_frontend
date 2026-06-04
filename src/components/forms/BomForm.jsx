@@ -53,23 +53,23 @@ export default function BomForm({ initialData = null, isViewOnly = false }) {
   const [items, setItems] = useState(
     initialData?.Details?.length
       ? initialData.Details.map((item, index) => ({
-          id: item.id || crypto.randomUUID(),
-          itemType: item.itemType || "RAW_MATERIAL",
-          productId: item.productId || "",
-          warehouseId: item.warehouseId || "",
-          description: item.description || "",
-          uom: item.uom || "KG",
-          qty: Number(item.qty || 0),
-          wastagePercent: Number(item.wastagePercent || 0),
-          wastageQty: Number(item.wastageQty || 0),
-          requiredQty: Number(item.requiredQty || item.qty || 0),
-          standardRate: Number(item.standardRate || 0),
-          standardAmount: Number(item.standardAmount || 0),
-          batchNo: item.batchNo || "",
-          remarks: item.remarks || "",
-          sortOrder: Number(item.sortOrder || index + 1),
-          isActive: item.isActive ?? true,
-        }))
+        id: item.id || crypto.randomUUID(),
+        itemType: item.itemType || "RAW_MATERIAL",
+        productId: item.productId || "",
+        warehouseId: item.warehouseId || "",
+        description: item.description || "",
+        uom: item.uom || "KG",
+        qty: Number(item.qty || 0),
+        wastagePercent: Number(item.wastagePercent || 0),
+        wastageQty: Number(item.wastageQty || 0),
+        requiredQty: Number(item.requiredQty || item.qty || 0),
+        standardRate: Number(item.standardRate || 0),
+        standardAmount: Number(item.standardAmount || 0),
+        batchNo: item.batchNo || "",
+        remarks: item.remarks || "",
+        sortOrder: Number(item.sortOrder || index + 1),
+        isActive: item.isActive ?? true,
+      }))
       : [createEmptyItem(1)]
   );
 
@@ -270,7 +270,7 @@ export default function BomForm({ initialData = null, isViewOnly = false }) {
       console.log(error);
       alert(
         error?.response?.data?.message ||
-          "Operation failed. Ensure all required products are selected."
+        "Operation failed. Ensure all required products are selected."
       );
     } finally {
       setSubmitting(false);
@@ -301,8 +301,8 @@ export default function BomForm({ initialData = null, isViewOnly = false }) {
                 {isViewOnly
                   ? "View Recipe"
                   : isEditMode
-                  ? "Edit Bill of Materials"
-                  : "New Bill of Materials"}
+                    ? "Edit Bill of Materials"
+                    : "New Bill of Materials"}
               </h1>
 
               <p className="text-xs text-slate-400 mt-0.5">
@@ -332,8 +332,8 @@ export default function BomForm({ initialData = null, isViewOnly = false }) {
                 {submitting
                   ? "Processing..."
                   : isEditMode
-                  ? "Update BOM"
-                  : "Save BOM"}
+                    ? "Update BOM"
+                    : "Save BOM"}
               </button>
             </div>
           )}
@@ -779,12 +779,12 @@ export default function BomForm({ initialData = null, isViewOnly = false }) {
                     </div>
 
                     <div className="space-y-1 md:col-span-3">
-  <label className={fieldLabelClass}>Total Cost</label>
+                      <label className={fieldLabelClass}>Total Cost</label>
 
-  <div className="w-full bg-transparent text-slate-900 text-right rounded-lg px-3 py-2 text-xs font-mono font-semibold border-slate-200">
-    ৳ {formatMoney(item.standardAmount)}
-  </div>
-</div>
+                      <div className="w-full bg-transparent text-slate-900 text-right rounded-lg px-3 py-2 text-xs font-mono font-semibold border-slate-200">
+                        ৳ {formatMoney(item.standardAmount)}
+                      </div>
+                    </div>
 
                     <div className="space-y-1 md:col-span-3">
                       <label className={fieldLabelClass}>Description</label>

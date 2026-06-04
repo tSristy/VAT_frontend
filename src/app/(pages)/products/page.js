@@ -26,9 +26,9 @@ export default function ProductListPage() {
     try {
       setLoading(true);
 
-      const response = await getProducts();
+      const data = await getProducts();
 
-      setProducts(response.data || []);
+      setProducts(data || []);
     } catch (error) {
       console.log(error);
       alert("Failed to load products");

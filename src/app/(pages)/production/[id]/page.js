@@ -16,8 +16,8 @@ export default function ProductionEditClient() {
 
   const loadProduction = async () => {
     try {
-      const response = await getSingleProduction(id);
-      setProduction(response.data);
+      const data = await getSingleProduction(id);
+      setProduction(data);
     } catch (error) {
       console.log(error);
       alert("Failed to load production run");

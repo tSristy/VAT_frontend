@@ -18,8 +18,8 @@ export default function BomListPage() {
   const loadBoms = async () => {
     try {
       setLoading(true);
-      const response = await getBoms();
-      setBoms(response.data || []);
+      const data = await getBoms();
+      setBoms(data || []);
     } catch (error) {
       console.log(error);
       alert("Failed to load BOMs");

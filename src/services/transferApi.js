@@ -1,51 +1,51 @@
 import { api } from "../utils/api.service";
 
-  export async function getTransfers() {
-    const res = await api.get('/transfers')
+export async function getTransfers() {
+  const res = await api.get("/transfers");
 
-    if (!res.success) {
-      throw new Error(res.message)
-    }
-
-    return res.data
+  if (!res.success) {
+    throw new Error(res.message);
   }
 
-  export async function getSingleTransfer(id) {
-    const res = await api.get(`/transfers/${id}`)
+  return res.data;
+}
 
-    if (!res.success) {
-      throw new Error(res.message)
-    }
+export async function getSingleTransfer(id) {
+  const res = await api.get(`/transfers/${id}`);
 
-    return res.data
+  if (!res.success) {
+    throw new Error(res.message);
   }
 
-  export async function createTransfer(data){
-    const res = await api.post('/transfers', data)
+  return res.data;
+}
 
-    if (!res.success) {
-      throw new Error(res.message)
-    }
+export async function createTransfer(data) {
+  const res = await api.post("/transfers", data);
 
-    return res.data
+  if (!res.success) {
+    throw new Error(res.message);
   }
 
-  updateTransfer: async (id, data) => {
-    const res = await api.put(`/transfers/${id}`, data)
+  return res.data;
+}
 
-    if (!res.success) {
-      throw new Error(res.message)
-    }
+export async function updateTransfer(id, data) {
+  const res = await api.put(`/transfers/${id}`, data);
 
-    return res.data
+  if (!res.success) {
+    throw new Error(res.message);
   }
 
-  export async function deleteTransfer(id){
-    const res = await api.delete(`/transfers/${id}`)
+  return res.data;
+}
 
-    if (!res.success) {
-      throw new Error(res.message)
-    }
+export async function deleteTransfer(id) {
+  const res = await api.delete(`/transfers/${id}`);
 
-    return res.data
+  if (!res.success) {
+    throw new Error(res.message);
   }
+
+  return res.data;
+}

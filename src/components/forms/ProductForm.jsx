@@ -367,6 +367,7 @@ export default function ProductForm({ initialData = null, isViewOnly = false }) 
                   label: "Barcode",
                   name: "barcode",
                   placeholder: "Barcode",
+                  className: "md:col-span-2",
                 })}
 
                 {renderTextInput({
