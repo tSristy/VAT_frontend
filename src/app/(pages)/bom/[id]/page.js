@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import BomForm from "../../../../components/forms/BomForm";
 import { getSingleBom } from "../../../../services/bomApi";
 
-export default function BomEditClient() {
+function BomEditClientContent() {
   const params = useParams();
   const searchParams = useSearchParams(); 
   const id = params?.id;
@@ -33,4 +33,12 @@ export default function BomEditClient() {
   if (loading) return <div className="p-8 text-sm text-slate-500">Loading recipe...</div>;
 
   return <BomForm initialData={bom} isViewOnly={isViewMode} />;
+}
+
+export default function BomEditClient() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <BomEditClientContent />
+    </Suspense>
+  );
 }

@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import PurchaseForm from "../../../../components/forms/PurchaseForm.jsx";
 import { getSinglePurchase } from "../../../../services/purchaseApi.js";
 
-export default function EditPurchaseReturnPage() {
+function EditPurchaseReturnPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
 
@@ -42,5 +42,13 @@ export default function EditPurchaseReturnPage() {
       isViewOnly={isViewOnly}
       transactionType="PURCHASE_RETURN"
     />
+  );
+}
+
+export default function EditPurchaseReturnPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditPurchaseReturnPageContent />
+    </Suspense>
   );
 }

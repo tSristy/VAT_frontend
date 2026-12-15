@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import BranchForm from "../../../../components/forms/BranchForm.jsx";
 import { fetchBranchById } from "../../../../services/branchApi.js";
 
-export default function EditBranchPage() {
+function EditBranchPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [branch, setBranch] = useState(null);
@@ -49,3 +49,10 @@ export default function EditBranchPage() {
   return <BranchForm initialData={branch} isViewOnly={isViewOnly} />;
 }
 
+export default function EditBranchPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditBranchPageContent />
+    </Suspense>
+  );
+}

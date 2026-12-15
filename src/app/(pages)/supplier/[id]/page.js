@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import SupplierForm from "../../../../components/forms/SupplierForm.jsx";
 import { fetchSupplierById } from "../../../../services/supplierApi.js";
 
-export default function EditSupplierPage() {
+function EditSupplierPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [supplier, setSupplier] = useState(null);
@@ -49,3 +49,10 @@ export default function EditSupplierPage() {
   return <SupplierForm initialData={supplier} isViewOnly={isViewOnly} />;
 }
 
+export default function EditSupplierPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditSupplierPageContent />
+    </Suspense>
+  );
+}

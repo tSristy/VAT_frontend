@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import UserForm from "../../../../components/forms/UserForm.jsx";
 import { fetchUserById } from "../../../../services/userApi.js";
 
-export default function EditUserPage() {
+function EditUserPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [user, setUser] = useState(null);
@@ -49,3 +49,10 @@ export default function EditUserPage() {
   return <UserForm initialData={user} isViewOnly={isViewOnly} />;
 }
 
+export default function EditUserPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditUserPageContent />
+    </Suspense>
+  );
+}

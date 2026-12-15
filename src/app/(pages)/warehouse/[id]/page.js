@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import WarehouseForm from "../../../../components/forms/WarehouseForm.jsx";
 import { fetchWarehouseById } from "../../../../services/warehouseApi.js";
 
-export default function EditWarehousePage() {
+function EditWarehousePageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
 
@@ -50,4 +50,12 @@ export default function EditWarehousePage() {
   }
 
   return <WarehouseForm initialData={warehouse} isViewOnly={isViewOnly} />;
+}
+
+export default function EditWarehousePage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditWarehousePageContent />
+    </Suspense>
+  );
 }

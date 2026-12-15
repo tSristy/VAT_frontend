@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation"; 
 import ProductionForm from "../../../../components/forms/ProductionForm";
 import { getSingleProduction } from "../../../../services/productionApi";
 
-export default function ProductionEditClient() {
+function ProductionEditClientContent() {
   const params = useParams(); 
   const searchParams = useSearchParams();
   const id = params?.id; 
@@ -33,4 +33,12 @@ export default function ProductionEditClient() {
   if (loading) return <div className="p-8 text-sm text-slate-500">Loading production...</div>;
 
   return <ProductionForm initialData={production} isViewOnly={isViewMode} />;
+}
+
+export default function ProductionEditClient() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <ProductionEditClientContent />
+    </Suspense>
+  );
 }

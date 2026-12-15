@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { MoreVertical, Edit2, Eye, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
+import { ui } from "../../styles/design";
 
 export function DataTable({ 
   columns, data, currentPage, totalPages, onPageChange, totalItems, itemsPerPage, onEdit, onView, onDelete 
@@ -20,13 +21,13 @@ export function DataTable({
 
   return (
     <div className="w-full">
-      <div className="overflow-x-auto h-86 overflow-y-auto rounded-xl bg-white">
+      <div className={`${ui.tableWrap} h-86 overflow-y-auto`}>
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-100 bg-white ">
+            <tr className={ui.tableHead}>
               <th className="w-10 px-4 py-4 text-left text-text-muted text-xs">#</th>
               {columns.map((col, idx) => (
-                <th key={idx} className={`px-4 py-4 text-[11px] font-semibold text-slate-500 uppercase tracking-wider`}>{col.header}</th>
+                <th key={idx} className={ui.tableHeadCell}>{col.header}</th>
               ))}
               {hasRowActions && (
                 <th className="px-4 py-4 text-right text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
@@ -35,10 +36,10 @@ export function DataTable({
           </thead>
           <tbody className="divide-y divide-slate-50">
             {data.map((item, index) => (
-              <tr key={item.id} className="group hover:bg-slate-50/40 transition-colors">
+              <tr key={item.id} className={ui.tableRow}>
                 <td className="px-4 py-4 text-center text-xs text-slate-400 font-medium">{index + 1}</td>
                 {columns.map((col, idx) => (
-                  <td key={idx} className={`px-4 py-4 text-xs font-medium text-slate-600`}>
+                  <td key={idx} className={ui.tableCell}>
                     {col.render ? col.render(item) : item[col.key]}
                   </td>
                 ))}

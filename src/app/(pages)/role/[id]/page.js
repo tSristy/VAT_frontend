@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import RoleForm from "../../../../components/forms/RoleForm.jsx";
 import { fetchRoleById } from "../../../../services/roleApi.js";
 
-export default function EditRolePage() {
+function EditRolePageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [role, setRole] = useState(null);
@@ -49,3 +49,10 @@ export default function EditRolePage() {
   return <RoleForm initialData={role} isViewOnly={isViewOnly} />;
 }
 
+export default function EditRolePage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditRolePageContent />
+    </Suspense>
+  );
+}

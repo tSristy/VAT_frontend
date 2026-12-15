@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import CustomerForm from "../../../../components/forms/CustomerForm.jsx";
 import { fetchCustomerById } from "../../../../services/customerApi.js";
 
-export default function EditCustomerPage() {
+function EditCustomerPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [customer, setCustomer] = useState(null);
@@ -49,3 +49,10 @@ export default function EditCustomerPage() {
   return <CustomerForm initialData={customer} isViewOnly={isViewOnly} />;
 }
 
+export default function EditCustomerPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditCustomerPageContent />
+    </Suspense>
+  );
+}

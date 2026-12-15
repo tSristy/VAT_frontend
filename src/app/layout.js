@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Header from "../components/layout/Header";
 import Sidebar from "../components/layout/Sidebar";
+import { ToastProvider } from "../components/ui/Toast";
 import "./globals.css";
 
 export default function RootLayout({ children }) {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
       </head>
 
       <body className="min-h-full bg-slate-50 text-slate-900 overflow-hidden">
+        <ToastProvider>
         {isLoggedIn ? (
           <div className="flex h-screen w-screen overflow-hidden">
             <Sidebar />
@@ -35,6 +37,7 @@ export default function RootLayout({ children }) {
         ) : (
           <>{children}</>
         )}
+        </ToastProvider>
       </body>
     </html>
   );

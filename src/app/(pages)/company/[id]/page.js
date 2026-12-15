@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import CompanyForm from "../../../../components/forms/CompanyForm.jsx";
 import { fetchCompanyById } from "../../../../services/companyApi.js";
 
-export default function EditCompanyPage() {
+function EditCompanyPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [company, setCompany] = useState(null);
@@ -47,4 +47,12 @@ export default function EditCompanyPage() {
   }
 
   return <CompanyForm initialData={company} isViewOnly={isViewOnly} />;
+}
+
+export default function EditCompanyPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditCompanyPageContent />
+    </Suspense>
+  );
 }

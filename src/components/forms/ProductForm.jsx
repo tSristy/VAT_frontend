@@ -12,9 +12,12 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createProduct, updateProduct } from "../../services/productApi";
+import { useToast } from "../ui/Toast";
+import { ui } from "../../styles/design";
 
 export default function ProductForm({ initialData = null, isViewOnly = false }) {
   const router = useRouter();
+  const toast = useToast();
   const isEditMode = !!initialData;
 
   const [submitting, setSubmitting] = useState(false);
@@ -39,7 +42,7 @@ export default function ProductForm({ initialData = null, isViewOnly = false }) 
     salesUom: "",
     conversionFactor: 1,
 
-    hscode: "",
+    hsCode: "",
     binNo: "",
     shelfNo: "",
     rackNo: "",
@@ -181,16 +184,16 @@ export default function ProductForm({ initialData = null, isViewOnly = false }) 
 
       if (isEditMode) {
         await updateProduct(initialData.id, databaseSubmissionPayload);
-        alert("Product Updated Successfully!");
+        toast.success("Product updated successfully");
       } else {
         await createProduct(databaseSubmissionPayload);
-        alert("Product Saved Successfully!");
+        toast.success("Product saved successfully");
       }
 
       router.push("/products");
     } catch (error) {
       console.log(error);
-      alert(error?.response?.data?.message || "Operation failed");
+      toast.error(error?.response?.data?.message || "Operation failed");
     } finally {
       setSubmitting(false);
     }
@@ -212,7 +215,7 @@ export default function ProductForm({ initialData = null, isViewOnly = false }) 
     className = "",
   }) => (
     <div className={`space-y-1 ${className}`}>
-      <label className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
+      <label className={ui.label}>
         {label}
       </label>
 
@@ -226,7 +229,7 @@ export default function ProductForm({ initialData = null, isViewOnly = false }) 
         required={required}
         step={type === "number" ? "0.01" : undefined}
         min={type === "number" ? "0" : undefined}
-        className="w-full bg-transparent text-slate-800 text-xs font-medium focus:outline-none placeholder:text-slate-300 border-slate-200 pb-2 focus:border-blue-500 transition-colors"
+        className={ui.input}
       />
     </div>
   );
@@ -492,7 +495,7 @@ export default function ProductForm({ initialData = null, isViewOnly = false }) 
 
                 {renderTextInput({
                   label: "HS Code",
-                  name: "hscode",
+                  name: "hsCode",
                   placeholder: "8544.11.00",
                 })}
 

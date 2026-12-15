@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import ProductForm from "../../../../components/forms/ProductForm";
 import { getSingleProduct } from "../../../../services/productApi";
+import { useToast } from "../../../../components/ui/Toast";
 
-export default function ProductEditClient() {
+function ProductEditContent() {
+  const toast = useToast();
   const params = useParams();
   const searchParams = useSearchParams(); 
   const id = params?.id;
@@ -20,7 +22,7 @@ export default function ProductEditClient() {
       setProduct(data);
     } catch (error) {
       console.log(error);
-      alert("Failed to load product");
+      toast.error("Failed to load product");
     } finally {
       setLoading(false);
     }
@@ -46,5 +48,13 @@ export default function ProductEditClient() {
       initialData={product}
       isViewOnly={isViewMode}
     />
+  );
+}
+
+export default function ProductEditClient() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <ProductEditContent />
+    </Suspense>
   );
 }

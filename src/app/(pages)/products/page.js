@@ -6,6 +6,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { DataTable } from "../../../components/ui/DataTable";
+import { Badge } from "../../../components/ui/Badge";
+import { useToast } from "../../../components/ui/Toast";
+import { ui } from "../../../styles/design";
 
 import {
   getProducts,
@@ -14,6 +17,7 @@ import {
 
 export default function ProductListPage() {
   const router = useRouter();
+  const toast = useToast();
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,7 +35,7 @@ export default function ProductListPage() {
       setProducts(data || []);
     } catch (error) {
       console.log(error);
-      alert("Failed to load products");
+      toast.error("Failed to load products");
     } finally {
       setLoading(false);
     }
@@ -47,10 +51,19 @@ export default function ProductListPage() {
     { header: "Name", key: "name" },
     { header: "Type", key: "productType" },
     { header: "UOM", key: "uom" },
-    { header: "HS Code", key: "hscode" },
+    { header: "HS Code", key: "hsCode" },
+    { header: "Purchase Rate", key: "purchaseRate" },
     { header: "Sales Rate", key: "salesRate" },
     { header: "VAT %", key: "vatRate" },
-    { header: "Active", key: "isActive" },
+    {
+      header: "Active",
+      key: "isActive",
+      render: (item) => (
+        <Badge variant={item.isActive ? "success" : "neutral"}>
+          {item.isActive ? "Yes" : "No"}
+        </Badge>
+      ),
+    },
   ];
 
   const handleView = (item) => {
@@ -71,32 +84,32 @@ export default function ProductListPage() {
     try {
       await deleteProduct(item.id);
 
-      alert("Product deleted successfully");
+      toast.success("Product deleted successfully");
 
       loadProducts();
     } catch (error) {
       console.log(error);
 
-      alert("Delete failed");
+      toast.error("Delete failed");
     }
   };
 
   return (
-    <div className="px-8 max-w-7xl mx-auto space-y-6 bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 pt-8 pb-5">
+    <div className={ui.page}>
+      <div className={ui.pageHeader}>
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+          <h1 className={ui.pageTitle}>
             Products Ledger
           </h1>
 
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className={ui.pageSubtitle}>
             Manage items, services, HS codes, and standard VAT rates.
           </p>
         </div>
 
         <Link
           href="/products/new"
-          className="flex items-center gap-2 uppercase bg-accent-blue hover:bg-blue-700 text-white text-xs font-semibold py-2 px-4 rounded-lg shadow-sm transition-all cursor-pointer"
+          className={ui.btnPrimary}
         >
           <Plus size={15} />
           Add New Product

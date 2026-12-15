@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import PurchaseForm from "../../../../components/forms/PurchaseForm.jsx";
 import { getSinglePurchase } from "../../../../services/purchaseApi.js";
 
-export default function CreatePurchaseReturnPage() {
+function CreatePurchaseReturnContent() {
   const searchParams = useSearchParams();
   const referenceId = searchParams.get("referenceId");
 
@@ -103,5 +103,13 @@ export default function CreatePurchaseReturnPage() {
       initialData={initialData}
       transactionType="PURCHASE_RETURN"
     />
+  );
+}
+
+export default function CreatePurchaseReturnPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <CreatePurchaseReturnContent />
+    </Suspense>
   );
 }

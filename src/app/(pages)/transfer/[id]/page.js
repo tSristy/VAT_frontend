@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import TransferForm from "../../../../components/forms/TransferForm";
 import { getSingleTransfer } from "../../../../services/transferApi";
 
-export default function TransferEditClient() {
+function TransferEditClientContent() {
   const params = useParams();
   const searchParams = useSearchParams(); 
   const id = params?.id;
@@ -33,4 +33,12 @@ export default function TransferEditClient() {
   if (loading) return <div className="p-8 text-sm text-slate-500">Loading transfer...</div>;
 
   return <TransferForm initialData={transfer} isViewOnly={isViewMode} />;
+}
+
+export default function TransferEditClient() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <TransferEditClientContent />
+    </Suspense>
+  );
 }

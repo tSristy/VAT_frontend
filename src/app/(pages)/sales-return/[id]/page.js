@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import SalesForm from "../../../../components/forms/SalesForm.jsx";
 import { getSingleSales } from "../../../../services/salesApi.js";
 
-export default function CreateSalesReturnPage() {
+function CreateSalesReturnPageContent() {
   const searchParams = useSearchParams();
   const referenceId = searchParams.get("referenceId");
 
@@ -99,5 +99,13 @@ export default function CreateSalesReturnPage() {
       initialData={initialData}
       transactionType="SALES_RETURN"
     />
+  );
+}
+
+export default function CreateSalesReturnPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <CreateSalesReturnPageContent />
+    </Suspense>
   );
 }

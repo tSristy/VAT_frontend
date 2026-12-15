@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import SalesForm from "../../../../components/forms/SalesForm.jsx";
 import { getSingleSales } from "../../../../services/salesApi.js";
 
-export default function EditSalesPage() {
+function EditSalesPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
 
@@ -42,5 +42,13 @@ export default function EditSalesPage() {
       isViewOnly={isViewOnly}
       transactionType="SALES"
     />
+  );
+}
+
+export default function EditSalesPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading...</div>}>
+      <EditSalesPageContent />
+    </Suspense>
   );
 }
